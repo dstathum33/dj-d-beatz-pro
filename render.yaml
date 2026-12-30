@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dj-d-beatz-pro
+    runtime: static
+    branch: main
+    buildCommand: echo "static site, no build needed"
+    staticPublishPath: ./
+    domains:
+      - djdbeatzpro.com
