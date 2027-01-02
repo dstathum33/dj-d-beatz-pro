@@ -106,7 +106,7 @@ footer .logo{font-size:34px}
 .req .msg{grid-column:1/-1;margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .req select{min-height:44px}
 .empty{color:var(--mute);margin:0}
-.join{background:linear-gradient(135deg,var(--redd),#140606);color:#fff}.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}.join h2{color:#fff}.join p{color:rgba(255,255,255,.82);margin:8px 0 0;max-width:30em}#joinform{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);grid-template-columns:minmax(0,1fr) auto;align-items:end}#joinform label{color:#fff}#joinform .buy{background:#fff;color:var(--redd)}#joinform .ok{background:#fff;color:var(--redd)}.paydep[hidden]{display:none}@media(max-width:820px){.join .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){#joinform{grid-template-columns:minmax(0,1fr)}}
+.joinpop{width:min(92vw,440px);border:2px solid var(--red);border-radius:18px;padding:28px 24px 24px;background:linear-gradient(135deg,var(--redd),#140606);color:#fff;box-shadow:0 0 40px rgba(196,23,13,.55)}.joinpop::backdrop{background:rgba(0,0,0,.65)}.joinpop h2{color:#fff;margin:0}.joinpop p{color:rgba(255,255,255,.85);margin:8px 0 16px}.jclose{position:absolute;top:8px;right:10px;width:44px;height:44px;border:none;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}.jclose:focus-visible{outline:3px solid #fff}#joinform{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);grid-template-columns:minmax(0,1fr);padding:18px}#joinform label{color:#fff}#joinform .buy{background:#fff;color:var(--redd);width:100%}#joinform .ok{background:#fff;color:var(--redd)}.paydep[hidden]{display:none}
 @media(max-width:820px){.herogrid,.book{grid-template-columns:minmax(0,1fr)}.deck{order:-1;max-width:520px}.herogrid{margin-top:24px}}
 @media(max-width:600px){nav ul{gap:14px;font-size:15px}.mix{grid-template-columns:48px minmax(0,1fr) auto}.wave{grid-column:1/-1;order:4}form{grid-template-columns:minmax(0,1fr)}.stats b{font-size:22px}}
 </style>
@@ -179,25 +179,22 @@ footer .logo{font-size:34px}
   </div>
 </section>
 
-<section class="band join" id="join">
-  <div class="wrap">
-    <div>
-      <h2>Join the list</h2>
-      <p>Get new beats, mixes and gig dates first. No spam, and you can leave any time.</p>
-    </div>
-    <form id="joinform">
-      <label>Your email<input id="j-email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-      <div><button class="buy" type="submit">Join the list</button></div>
-      <div class="ok" id="jok" hidden></div>
-    </form>
-  </div>
-</section>
+<dialog class="joinpop" id="join" aria-labelledby="join-h">
+  <button class="jclose" id="jclose" type="button" aria-label="Close">&times;</button>
+  <h2 id="join-h">Join the list</h2>
+  <p>Get new beats, mixes and gig dates first. No spam, and you can leave any time.</p>
+  <form id="joinform">
+    <label>Your email<input id="j-email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <div><button class="buy" type="submit">Join the list</button></div>
+    <div class="ok" id="jok" hidden></div>
+  </form>
+</dialog>
 
 <footer class="band" id="contact">
   <div class="wrap">
     <div class="foot">
       <div><span class="logo">DJ D Beatz Pro</span><p>Bookings and beats: <a href="mailto:dbeatzproductions@gmail.com">dbeatzproductions@gmail.com</a><br><a href="tel:+17327374569">(732) 737-4569</a></p></div>
-      <div class="btns"><a class="btn" href="#book">Book a gig</a><a class="btn" href="#beats">Shop beats</a></div><div class="social"><a class="soc ig" href="https://www.instagram.com/damionstathum_djdbeatz_pro_/" target="_blank" rel="noopener" aria-label="DJ D Beatz Pro on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a><a class="soc tt" href="https://www.tiktok.com/@damionstathum996" target="_blank" rel="noopener" aria-label="DJ D Beatz Pro on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.5 2.8 2.4 4.6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>TikTok</span></a></div>
+      <div class="btns"><a class="btn" href="#book">Book a gig</a><a class="btn" href="#beats">Shop beats</a><button class="btn" id="jopen" type="button">Join the list</button></div><div class="social"><a class="soc ig" href="https://www.instagram.com/damionstathum_djdbeatz_pro_/" target="_blank" rel="noopener" aria-label="DJ D Beatz Pro on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a><a class="soc tt" href="https://www.tiktok.com/@damionstathum996" target="_blank" rel="noopener" aria-label="DJ D Beatz Pro on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.5 2.8 2.4 4.6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>TikTok</span></a></div>
     </div>
     <p class="note">Preview with sample mixes and stats, to be replaced with yours.</p>
   </div>
@@ -261,12 +258,27 @@ document.addEventListener('click',e=>{
  if(url)window.open(url,'_blank','noopener');
 });
 if(PAY.deposit){const d=document.getElementById('paydep');d.href=PAY.deposit;d.hidden=false}
+const jd=document.getElementById('join'),KEY='djd_join_seen';
+const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return 1}};
+const mark=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+const openJoin=()=>{if(!jd.open){if(jd.showModal)jd.showModal();else jd.setAttribute('open','')}};
+const closeJoin=()=>{if(jd.close)jd.close();else jd.removeAttribute('open')};
+document.getElementById('jclose').addEventListener('click',closeJoin);
+document.getElementById('jopen').addEventListener('click',openJoin);
+jd.addEventListener('click',e=>{if(e.target===jd)closeJoin()});
+jd.addEventListener('close',()=>{if(!seen())mark('closed')});
+if(!seen()){
+ let done=false;const auto=()=>{if(done)return;done=true;window.removeEventListener('scroll',onScroll);openJoin()};
+ const onScroll=()=>{if(window.scrollY>(document.documentElement.scrollHeight-innerHeight)*0.4)auto()};
+ setTimeout(auto,12000);window.addEventListener('scroll',onScroll,{passive:true});
+}
 const jf=document.getElementById('joinform'),jok=document.getElementById('jok');
 jf.addEventListener('submit',e=>{
  e.preventDefault();
  const em=document.getElementById('j-email').value.trim();
  const body=['Please add me to the DJ D Beatz Pro email list.','','Email: '+em].join('\n');
  window.location.href='mailto:dbeatzproductions@gmail.com?subject='+encodeURIComponent('Join the list: '+em)+'&body='+encodeURIComponent(body);
+ mark('joined');
  jok.hidden=false;
  jok.textContent='Thanks! Your email app should open with your signup filled in. Press send there and you are on the list.';
 });
