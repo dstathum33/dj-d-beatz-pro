@@ -276,6 +276,8 @@ if(!seen()){
 }
 const jf=document.getElementById('joinform'),jok=document.getElementById('jok');
 // Web3Forms access key for the D Beatz Gmail (from web3forms.com). Empty means the old email-app fallback.
+// Welcome email service on Render (sends only when switched on there).
+const WELCOME_URL='https://dj-d-beatz-signup.onrender.com/signup';
 const W3F_KEY='2666bb49-482e-43e4-a173-5366dbbeb012';
 const jbtn=document.getElementById('jbtn');
 const jmsg=(t,bad)=>{jok.hidden=false;jok.classList.toggle('err',!!bad);jok.textContent=t};
@@ -291,7 +293,7 @@ jf.addEventListener('submit',async e=>{
  try{
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:'New DJ D Beatz Pro list signup: '+em,from_name:'DJ D Beatz Pro website',email:em,message:'New signup for the DJ D Beatz Pro email list: '+em})});
   const d=await r.json().catch(()=>({}));
-  if(r.ok&&d.success){mark('joined');jf.querySelector('label').style.display='none';jbtn.style.display='none';jmsg("Thanks, you're on the list")}
+  if(r.ok&&d.success){try{fetch(WELCOME_URL,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({email:em})}).catch(()=>{})}catch(x){}mark('joined');jf.querySelector('label').style.display='none';jbtn.style.display='none';jmsg("Thanks, you're on the list")}
   else throw new Error(d.message||'failed');
  }catch(err){jmsg('Sorry, that did not go through. Please try again in a minute.',true)}
  finally{jbtn.disabled=false;jbtn.textContent='Join the list'}
