@@ -106,7 +106,7 @@ footer .logo{font-size:34px}
 .req .msg{grid-column:1/-1;margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .req select{min-height:44px}
 .empty{color:var(--mute);margin:0}
-.joinpop{width:min(92vw,440px);border:2px solid var(--red);border-radius:18px;padding:28px 24px 24px;background:linear-gradient(135deg,var(--redd),#140606);color:#fff;box-shadow:0 0 40px rgba(196,23,13,.55)}.joinpop::backdrop{background:rgba(0,0,0,.65)}.joinpop h2{color:#fff;margin:0}.joinpop p{color:rgba(255,255,255,.85);margin:8px 0 16px}.jclose{position:absolute;top:8px;right:10px;width:44px;height:44px;border:none;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}.jclose:focus-visible{outline:3px solid #fff}#joinform{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);grid-template-columns:minmax(0,1fr);padding:18px}#joinform label{color:#fff}#joinform .buy{background:#fff;color:var(--redd);width:100%}#joinform .ok{background:#fff;color:var(--redd)}#joinform .ok.err{background:#1b0606;color:#fff;border:1px solid #fff}.hp{display:none}.paydep[hidden]{display:none}
+.joinpop{width:min(92vw,440px);border:2px solid var(--red);border-radius:18px;padding:28px 24px 24px;background:linear-gradient(135deg,var(--redd),#140606);color:#fff;box-shadow:0 0 40px rgba(196,23,13,.55)}.joinpop::backdrop{background:rgba(0,0,0,.65)}.joinpop h2{color:#fff;margin:0}.joinpop p{color:rgba(255,255,255,.85);margin:8px 0 16px}.jclose{position:absolute;top:8px;right:10px;width:44px;height:44px;border:none;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}.jclose:focus-visible{outline:3px solid #fff}#joinform{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);grid-template-columns:minmax(0,1fr);padding:18px}#joinform label{color:#fff}#joinform .buy{display:block;width:100%;min-height:52px;background:var(--red);color:#fff;border:2px solid #fff;font-size:17px;font-weight:800;box-shadow:0 0 18px rgba(196,23,13,.6)}#joinform .buy:hover{background:#e01e12}#joinform .ok{background:#fff;color:var(--redd)}#joinform .ok.err{background:#1b0606;color:#fff;border:1px solid #fff}.hp{display:none}.paydep[hidden]{display:none}
 @media(max-width:820px){.herogrid,.book{grid-template-columns:minmax(0,1fr)}.deck{order:-1;max-width:520px}.herogrid{margin-top:24px}}
 @media(max-width:600px){nav ul{gap:14px;font-size:15px}.mix{grid-template-columns:48px minmax(0,1fr) auto}.wave{grid-column:1/-1;order:4}form{grid-template-columns:minmax(0,1fr)}.stats b{font-size:22px}}
 </style>
@@ -262,7 +262,8 @@ if(PAY.deposit){const d=document.getElementById('paydep');d.href=PAY.deposit;d.h
 const jd=document.getElementById('join'),KEY='djd_join_seen';
 const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return 1}};
 const mark=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
-const openJoin=()=>{if(!jd.open){if(jd.showModal)jd.showModal();else jd.setAttribute('open','')}};
+const resetJoin=()=>{const l=jf.querySelector('label');l.style.display='';jbtn.style.display='';jbtn.disabled=false;jbtn.textContent='Join the list';jok.hidden=true;jok.classList.remove('err');jf.reset()};
+const openJoin=()=>{if(!jd.open){resetJoin();if(jd.showModal)jd.showModal();else jd.setAttribute('open','')}};
 const closeJoin=()=>{if(jd.close)jd.close();else jd.removeAttribute('open')};
 document.getElementById('jclose').addEventListener('click',closeJoin);
 document.getElementById('jopen').addEventListener('click',openJoin);

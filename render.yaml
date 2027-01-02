@@ -7,3 +7,10 @@ services:
     staticPublishPath: ./
     domains:
       - djdbeatzpro.com
+    headers:
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
