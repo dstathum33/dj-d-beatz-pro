@@ -106,7 +106,7 @@ footer .logo{font-size:34px}
 .req .msg{grid-column:1/-1;margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .req select{min-height:44px}
 .empty{color:var(--mute);margin:0}
-.joinpop{width:min(92vw,440px);border:2px solid var(--red);border-radius:18px;padding:28px 24px 24px;background:linear-gradient(135deg,var(--redd),#140606);color:#fff;box-shadow:0 0 40px rgba(196,23,13,.55)}.joinpop::backdrop{background:rgba(0,0,0,.65)}.joinpop h2{color:#fff;margin:0}.joinpop p{color:rgba(255,255,255,.85);margin:8px 0 16px}.jclose{position:absolute;top:8px;right:10px;width:44px;height:44px;border:none;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}.jclose:focus-visible{outline:3px solid #fff}#joinform{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);grid-template-columns:minmax(0,1fr);padding:18px}#joinform label{color:#fff}#joinform .buy{background:#fff;color:var(--redd);width:100%}#joinform .ok{background:#fff;color:var(--redd)}.paydep[hidden]{display:none}
+.joinpop{width:min(92vw,440px);border:2px solid var(--red);border-radius:18px;padding:28px 24px 24px;background:linear-gradient(135deg,var(--redd),#140606);color:#fff;box-shadow:0 0 40px rgba(196,23,13,.55)}.joinpop::backdrop{background:rgba(0,0,0,.65)}.joinpop h2{color:#fff;margin:0}.joinpop p{color:rgba(255,255,255,.85);margin:8px 0 16px}.jclose{position:absolute;top:8px;right:10px;width:44px;height:44px;border:none;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}.jclose:focus-visible{outline:3px solid #fff}#joinform{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);grid-template-columns:minmax(0,1fr);padding:18px}#joinform label{color:#fff}#joinform .buy{background:#fff;color:var(--redd);width:100%}#joinform .ok{background:#fff;color:var(--redd)}#joinform .ok.err{background:#1b0606;color:#fff;border:1px solid #fff}.hp{display:none}.paydep[hidden]{display:none}
 @media(max-width:820px){.herogrid,.book{grid-template-columns:minmax(0,1fr)}.deck{order:-1;max-width:520px}.herogrid{margin-top:24px}}
 @media(max-width:600px){nav ul{gap:14px;font-size:15px}.mix{grid-template-columns:48px minmax(0,1fr) auto}.wave{grid-column:1/-1;order:4}form{grid-template-columns:minmax(0,1fr)}.stats b{font-size:22px}}
 </style>
@@ -185,7 +185,8 @@ footer .logo{font-size:34px}
   <p>Get new beats, mixes and gig dates first. No spam, and you can leave any time.</p>
   <form id="joinform">
     <label>Your email<input id="j-email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-    <div><button class="buy" type="submit">Join the list</button></div>
+    <input type="checkbox" name="botcheck" id="j-bot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><button class="buy" type="submit" id="jbtn">Join the list</button></div>
     <div class="ok" id="jok" hidden></div>
   </form>
 </dialog>
@@ -273,14 +274,26 @@ if(!seen()){
  setTimeout(auto,12000);window.addEventListener('scroll',onScroll,{passive:true});
 }
 const jf=document.getElementById('joinform'),jok=document.getElementById('jok');
-jf.addEventListener('submit',e=>{
+// Web3Forms access key for the D Beatz Gmail (from web3forms.com). Empty means the old email-app fallback.
+const W3F_KEY='';
+const jbtn=document.getElementById('jbtn');
+const jmsg=(t,bad)=>{jok.hidden=false;jok.classList.toggle('err',!!bad);jok.textContent=t};
+jf.addEventListener('submit',async e=>{
  e.preventDefault();
  const em=document.getElementById('j-email').value.trim();
- const body=['Please add me to the DJ D Beatz Pro email list.','','Email: '+em].join('\n');
- window.location.href='mailto:dbeatzproductions@gmail.com?subject='+encodeURIComponent('Join the list: '+em)+'&body='+encodeURIComponent(body);
- mark('joined');
- jok.hidden=false;
- jok.textContent='Thanks, you\'re on the list';
+ if(document.getElementById('j-bot').checked)return;
+ if(!W3F_KEY){
+  window.location.href='mailto:dbeatzproductions@gmail.com?subject='+encodeURIComponent('Join the list: '+em)+'&body='+encodeURIComponent('Please add me to the DJ D Beatz Pro email list.\n\nEmail: '+em);
+  mark('joined');jmsg("Thanks, you're on the list");return;
+ }
+ jbtn.disabled=true;jbtn.textContent='Joining...';
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:'New DJ D Beatz Pro list signup: '+em,from_name:'DJ D Beatz Pro website',email:em,message:'New signup for the DJ D Beatz Pro email list: '+em})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.success){mark('joined');jf.querySelector('label').hidden=true;jbtn.hidden=true;jmsg("Thanks, you're on the list")}
+  else throw new Error(d.message||'failed');
+ }catch(err){jmsg('Sorry, that did not go through. Please try again in a minute.',true)}
+ finally{jbtn.disabled=false;jbtn.textContent='Join the list'}
 });
 const f=document.getElementById('bookform'),ok=document.getElementById('ok');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
